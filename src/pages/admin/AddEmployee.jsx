@@ -92,18 +92,38 @@ const AddEmployee = () => {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 md:px-8">
           <button
             onClick={() => navigate('/admin/employees')}
-            className="mb-4 text-blue-600 hover:text-blue-700 font-medium"
+            className="mb-6 inline-flex items-center gap-2 text-blue-600 hover:text-blue-700 font-semibold transition-colors group"
           >
-            ← Back to Employees
+            <svg className="h-5 w-5 group-hover:-translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+            Back to Employees
           </button>
 
-          <div className="bg-white shadow rounded-lg">
-            <div className="px-4 py-5 sm:p-6">
-              <h2 className="text-2xl font-bold text-gray-900 mb-6">Add New Employee</h2>
-
+          <div className="bg-white/80 backdrop-blur-sm shadow-2xl rounded-2xl overflow-hidden">
+            <div className="px-6 py-8 bg-gradient-to-r from-blue-600 to-indigo-600">
+              <div className="flex items-center gap-3">
+                <div className="h-12 w-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
+                  <svg className="h-7 w-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+                  </svg>
+                </div>
+                <div>
+                  <h2 className="text-3xl font-bold text-white">Add New Employee</h2>
+                  <p className="text-blue-100 mt-1">Fill in the details to create a new employee profile</p>
+                </div>
+              </div>
+            </div>
+            
+            <div className="px-6 py-8">
               {error && (
-                <div className="mb-4 rounded-md bg-red-50 p-4">
-                  <p className="text-sm font-medium text-red-800">{error}</p>
+                <div className="mb-6 rounded-xl bg-red-50 border border-red-200 p-4 animate-shake">
+                  <div className="flex">
+                    <svg className="h-5 w-5 text-red-400" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
+                    </svg>
+                    <p className="ml-3 text-sm font-medium text-red-800">{error}</p>
+                  </div>
                 </div>
               )}
 
@@ -257,15 +277,21 @@ const AddEmployee = () => {
                 <div className="flex gap-3 pt-6 border-t border-gray-200">
                   <button
                     type="submit"
-                    className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700"
+                    className="inline-flex items-center gap-2 px-6 py-3 border border-transparent text-sm font-semibold rounded-xl shadow-lg text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 transition-all duration-200 transform hover:-translate-y-0.5 hover:shadow-xl"
                   >
+                    <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                    </svg>
                     Add Employee
                   </button>
                   <button
                     type="button"
                     onClick={() => navigate('/admin/employees')}
-                    className="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md shadow-sm text-gray-700 bg-white hover:bg-gray-50"
+                    className="inline-flex items-center gap-2 px-6 py-3 border border-gray-300 text-sm font-semibold rounded-xl shadow-sm text-gray-700 bg-white hover:bg-gray-50 transition-all duration-200"
                   >
+                    <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                    </svg>
                     Cancel
                   </button>
                 </div>
